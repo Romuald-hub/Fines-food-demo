@@ -293,7 +293,7 @@ footer .fl{font-weight:700;font-size:1.2rem}
           <div id="totals"></div>
           <label for="oname">Full name</label><input id="oname" autocomplete="name">
           <label for="ophone">Phone</label><input id="ophone" type="tel" autocomplete="tel">
-          <div id="addrbox"><label for="oaddr">Delivery address</label><textarea id="oaddr" rows="2" autocomplete="street-address"></textarea><label for="deliveryKm">Road distance from Fina’s Food (km)</label><input id="deliveryKm" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="Example: 8.5"><p class="v-note">Demo estimate only. Check the driving distance in Google Maps and enter it here. GH₵10 base fee + GH₵2 per km.</p></div>
+          <div id="addrbox"><label for="oaddr">Delivery address</label><textarea id="oaddr" rows="2" autocomplete="street-address" placeholder="Enter house number, street, area and landmark"></textarea><p class="v-note">No distance entry is needed. Automatic road-distance pricing will be connected when the secure maps service is configured. For this preview, Fina’s Food will confirm the delivery fee.</p></div>
           <label for="opay">Payment</label>
           <select id="opay"><option>Pay on delivery / pickup (cash)</option><option>Pay on delivery / pickup (mobile money)</option></select>
           <p id="oerr" style="color:var(--red);font-weight:600;margin:10px 0 0;display:none"></p>
@@ -411,7 +411,7 @@ window.FINESFOOD_CONFIG = {
     ['Drinks',[['sobolo','Sobolo','Chilled hibiscus drink.',15],['juice','Fresh Fruit Juice','Pineapple, orange or watermelon.',20],['water','Bottled Water','500 ml.',8]]],
     ['Desserts',[['fruit','Fruit Salad','Seasonal fruits, served cold.',30],['ice','Ice Cream','Vanilla, chocolate or strawberry.',25]]]
   ];
-  var BASE_DELIVERY_FEE=10, RATE_PER_KM=2, deliveryDistanceKm=null, cart={}, mode='delivery', info={}, activePromotion=null, promoState='loading', orderSubmissionKey=crypto.randomUUID();
+  var cart={}, mode='delivery', info={}, activePromotion=null, promoState='loading', orderSubmissionKey=crypto.randomUUID();
   MENU.forEach(function(c){c[1].forEach(function(i){info[i[0]]=i;});});
   function money(n){return 'GH₵ '+Number(n||0).toFixed(2);}
   function validPhone(v){if(!/^\+?[0-9][0-9 ()-]*$/.test(v))return false;var digits=v.replace(/\D/g,'');return digits.length>=7&&digits.length<=15;}
@@ -441,7 +441,7 @@ window.FINESFOOD_CONFIG = {
       h+='<div class="cl"><span class="nm">'+i[1]+'</span><span class="step"><button type="button" data-d="-1" data-id="'+id+'" aria-label="Remove one">−</button><span>'+cart[id]+'</span><button type="button" data-d="1" data-id="'+id+'" aria-label="Add one">+</button></span><b>'+money(i[3]*cart[id])+'</b></div>';
     });
     document.getElementById('clines').innerHTML=n?h:'<p class="empty">Your order is empty. Add something tasty from the menu.</p>';
-    var fee=(mode==='delivery'&&n&&Number.isFinite(deliveryDistanceKm))?BASE_DELIVERY_FEE+(RATE_PER_KM*deliveryDistanceKm):0, discount=0, finalTotal=sub+fee, totalMarkup='';
+    var fee=0, discount=0, finalTotal=sub+fee, totalMarkup='';
     if(n&&promoState==='ready'){var pt=promoTotals(ids);discount=pt.discount;finalTotal=Math.max(0,sub-discount+fee);totalMarkup='<div class=\"tot\"><span>Subtotal</span><span>'+money(sub)+'</span></div>'+(discount>0?'<div class=\"tot\"><span>Promotion'+(activePromotion&&activePromotion.title?' ('+escapeHTML(activePromotion.title)+')':'')+'</span><span>− '+money(discount)+'</span></div>':'')+(mode==='delivery'?'<div class=\"tot\"><span>Delivery fee</span><span>'+money(fee)+'</span></div>':'')+'<div class=\"tot g\"><span>Final total</span><span>'+money(finalTotal)+'</span></div>';}else if(n){totalMarkup='<p class=\"empty\">'+(promoState==='loading'?'Checking current approved offers…':'We could not verify current offers. Please try again shortly.')+'</p>';}
     document.getElementById('totals').innerHTML=n?totalMarkup:'';
     document.getElementById('count').textContent=n;
@@ -464,7 +464,6 @@ window.FINESFOOD_CONFIG = {
   document.getElementById('clines').addEventListener('click',change);
   document.getElementById('m-delivery').addEventListener('click',function(){mode='delivery';drawCart();});
   document.getElementById('m-pickup').addEventListener('click',function(){mode='pickup';drawCart();});
-  document.getElementById('deliveryKm').addEventListener('input',function(){var raw=this.value;deliveryDistanceKm=raw.trim()===''?null:Number(raw);drawCart();});
   document.getElementById('floatbar').addEventListener('click',function(){document.getElementById('cart').scrollIntoView({behavior:'smooth'});});
   document.getElementById('place').addEventListener('click',async function(){
     var ids=Object.keys(cart).filter(function(k){return cart[k]>0;}), err=document.getElementById('oerr');
@@ -473,19 +472,19 @@ window.FINESFOOD_CONFIG = {
     if(!ids.length)msg='Add at least one item to your order.';
     else if(!nm||!validPhone(ph))msg='Please enter your name and a valid phone number (7–15 digits).';
     else if(mode==='delivery'&&ad.length<5)msg='Please enter a complete delivery address.';
-    else if(mode==='delivery'&&(!Number.isFinite(deliveryDistanceKm)||deliveryDistanceKm<0||deliveryDistanceKm>100))msg='For this demo, enter a road distance between 0 and 100 km from Google Maps.';
+    
     if(msg){err.textContent=msg;err.style.display='block';return;}
     err.style.display='none';
     if(promoState!=='ready'){err.textContent='Please wait while we verify the current promotion and checkout total.';err.style.display='block';return;}
     if(DEMO_MODE){
       var demoSubtotal=ids.reduce(function(sum,id){return sum+info[id][3]*cart[id];},0);
-      var demoFee=(mode==='delivery'&&ids.length)?BASE_DELIVERY_FEE+(RATE_PER_KM*deliveryDistanceKm):0;
+      var demoFee=0;
       var demoTotal=demoSubtotal+demoFee;
       var demoRef='DEMO-'+Math.random().toString(36).slice(2,8).toUpperCase();
       var demoOk=document.getElementById('oconfirm');
-      demoOk.innerHTML='<b style="color:var(--red);font-size:1.2rem">Demonstration order '+demoRef+'</b><p>Thank you, '+escapeHTML(nm)+'. This is a simulation only. No order was sent to Fina’s Food and no customer information was saved.</p><div class="totals" style="margin-top:14px"><div class="tot"><span>Item subtotal</span><b>'+money(demoSubtotal)+'</b></div><div class="tot"><span>Delivery fee</span><b>'+money(demoFee)+'</b></div><div class="tot g"><span>Simulated total</span><b>'+money(demoTotal)+'</b></div></div><p class="empty">Demo calculation only — not a real payment request.</p><button class="btn solid" id="again" type="button">Start a new demonstration order</button>';
+      demoOk.innerHTML='<b style="color:var(--red);font-size:1.2rem">Demonstration order '+demoRef+'</b><p>Thank you, '+escapeHTML(nm)+'. This is a simulation only. No order was sent to Fina’s Food and no customer information was saved.</p><div class="totals" style="margin-top:14px"><div class="tot"><span>Item subtotal</span><b>'+money(demoSubtotal)+'</b></div><div class="tot"><span>Delivery fee</span><b>'+(mode==='delivery'?'To be confirmed':money(demoFee))+'</b></div>'+(mode==='pickup'?'<div class="tot g"><span>Simulated total</span><b>'+money(demoTotal)+'</b></div>':'<p class="empty">Delivery total will be confirmed by Fina’s Food in this preview.</p>')</div><p class="empty">Demo calculation only — not a real payment request.</p><button class="btn solid" id="again" type="button">Start a new demonstration order</button>';
       demoOk.classList.add('show');document.getElementById('cartform').style.display='none';
-      document.getElementById('again').addEventListener('click',function(){cart={};deliveryDistanceKm=null;document.getElementById('deliveryKm').value='';orderSubmissionKey=crypto.randomUUID();demoOk.classList.remove('show');document.getElementById('cartform').style.display='block';redraw();});
+      document.getElementById('again').addEventListener('click',function(){cart={};orderSubmissionKey=crypto.randomUUID();demoOk.classList.remove('show');document.getElementById('cartform').style.display='block';redraw();});
       document.getElementById('floatbar').classList.remove('show');document.getElementById('cart').scrollIntoView({behavior:'smooth'});return;
     }
     var config=window.FINESFOOD_CONFIG||{};
