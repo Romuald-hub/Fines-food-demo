@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<title>Fine’s Food | Fresh Ghanaian Food</title>
-<meta name="description" content="Explore the Fine’s Food customer demonstration.">
+<title>Fina’s Food | Fresh Ghanaian Food</title>
+<meta name="description" content="Explore the Fina’s Food customer demonstration in Abelemkpe, Accra.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#b91520">
-<meta name="claude:search" content="Four-page restaurant website for Fine’s Food: home, menu, online ordering for delivery or pickup, and contact with a book a table form. White background with red text, photos of jollof rice, grilled fish and salad, prices in Ghana cedis.">
+<meta name="claude:search" content="Four-page restaurant website for Fina’s Food: home, menu, online ordering for delivery or pickup, and contact with a book a table form. White background with red text, photos of jollof rice, grilled fish and salad, prices in Ghana cedis.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
@@ -155,12 +155,59 @@ footer .fl{font-weight:700;font-size:1.2rem}
 .seasonal-panel.show{display:block}.seasonal-panel h2{margin:0 0 6px;font-size:clamp(1.25rem,3vw,1.8rem)}.seasonal-panel p{margin:5px 0;line-height:1.5}.seasonal-panel .promo-tag{display:inline-block;margin-top:8px;padding:5px 10px;border-radius:30px;background:#fff;color:#8f1823;font-weight:800;font-size:.9rem}.seasonal-panel .season-note{font-size:.92rem;opacity:.96}
 @media(prefers-reduced-motion:no-preference){.seasonal-panel.show{animation:seasonFade .55s ease-out}@keyframes seasonFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
 
+
+/* Phone-first refinements: keep every customer page usable on narrow screens. */
+@media (max-width:760px){
+  html,body{width:100%;overflow-x:hidden}
+  .wrap{padding-left:16px;padding-right:16px}
+  header{position:sticky}
+  .bar{padding:10px 0;gap:10px}
+  .logo{font-size:1.35rem}
+  nav{order:3;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  nav a.link{text-align:center;font-size:.78rem;padding:9px 2px;border-bottom-width:2px;white-space:normal}
+  .ar{margin-left:auto;gap:8px}
+  .cartbtn{width:42px;height:42px}
+  .hero{display:flex;min-height:310px;padding:30px 20px;background-position:center;border-radius:18px}
+  .hero h1{font-size:clamp(2rem,9vw,2.8rem)}
+  .hero p{font-size:1rem}
+  .hero .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+  .hero .actions .btn,.btn{min-height:46px;padding:11px 14px;font-size:.92rem}
+  .hero .actions .btn.solid{grid-column:1/-1}
+  .favs{grid-template-columns:1fr}
+  .fav{padding:13px}
+  .fav .pic{height:180px}
+  .page-title{padding:28px 0 6px}
+  .page-title h1{font-size:2rem}
+  .menu-cols,.contact,.order,.two{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+  .menu-cols{gap:0}
+  .item,.oi{align-items:flex-start;gap:10px;padding:13px 11px}
+  .item .p{font-size:1rem}
+  .item h3,.oi h3{font-size:1rem}
+  .contact{padding-bottom:28px}
+  .form,.cart{padding:17px;border-radius:16px}
+  .row{grid-template-columns:1fr}
+  .cart{position:static;min-width:0}
+  .seg button{min-height:46px}
+  input,select,textarea{font-size:16px;min-height:46px}
+  .step button{width:40px;height:40px;flex:0 0 40px}
+  .cl{gap:7px;flex-wrap:wrap}
+  .floatbar.show{display:flex}
+  footer .wrap{align-items:flex-start;flex-direction:column;gap:8px}
+  section{padding:26px 0}
+}
+@media (max-width:380px){
+  nav a.link{font-size:.7rem}
+  .wrap{padding-left:12px;padding-right:12px}
+  .hero{padding:26px 16px}
+  .oi{flex-wrap:wrap}
+  .oi .step{margin-left:auto}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#home">Fine’s Food</a>
+    <a class="logo" href="#home">Fina’s Food</a>
     <nav aria-label="Main">
       <a class="link" data-v="home" href="#home">Home</a>
       <a class="link" data-v="menu" href="#menu">Menu</a>
@@ -174,7 +221,7 @@ footer .fl{font-weight:700;font-size:1.2rem}
   </div>
 </header>
 
-<div role="status" style="background:#fff0c2;color:#5b3900;border-bottom:2px solid #d39a21;padding:12px 18px;text-align:center;font-weight:700">PUBLIC DEMONSTRATION ONLY — Orders and bookings are simulated. Do not enter real personal details or payment information.</div>
+<div role="status" style="background:#fff0c2;color:#5b3900;border-bottom:2px solid #d39a21;padding:12px 18px;text-align:center;font-weight:700">CUSTOMER DEMO ONLY — Orders and bookings are simulated. Delivery areas and charges are EXAMPLES ONLY. Do not enter real personal details or payment information.</div>
 <main>
 <!-- HOME -->
 <div class="view" id="v-home">
@@ -207,7 +254,7 @@ footer .fl{font-weight:700;font-size:1.2rem}
     <section class="two">
       <div>
         <h2>About Us</h2>
-        <p><b>At Fine’s Food,</b> we serve delicious, authentic dishes made with fresh ingredients and a passion for great food. Our goal is simple: great meals, happy people, every time.</p>
+        <p><b>At Fina’s Food,</b> we serve delicious, authentic dishes made with fresh ingredients and a passion for great food. Our goal is simple: great meals, happy people, every time.</p>
       </div>
       <div>
         <h2>Opening Hours</h2>
@@ -282,7 +329,7 @@ footer .fl{font-weight:700;font-size:1.2rem}
           <div id="totals"></div>
           <label for="oname">Full name</label><input id="oname" autocomplete="name">
           <label for="ophone">Phone</label><input id="ophone" type="tel" autocomplete="tel">
-          <div id="addrbox"><label for="oaddr">Delivery address</label><textarea id="oaddr" rows="2" autocomplete="street-address"></textarea></div>
+          <div id="addrbox"><label for="deliveryZone">Delivery area <span style="color:var(--red)">— EXAMPLE ONLY</span></label><select id="deliveryZone"><option value="Abelemkpe (EXAMPLE)">Abelemkpe — EXAMPLE · GH₵ 10.00</option><option value="Dzorwulu (EXAMPLE)">Dzorwulu — EXAMPLE · GH₵ 15.00</option><option value="Madina (EXAMPLE)">Madina — EXAMPLE · GH₵ 35.00</option></select><p class="v-note">These are temporary demonstration areas and sample prices, not Fina’s actual delivery charges.</p><label for="oaddr">Full delivery address / nearby landmark</label><textarea id="oaddr" rows="2" autocomplete="street-address" placeholder="House number, street and nearby landmark"></textarea></div>
           <label for="opay">Payment</label>
           <select id="opay"><option>Pay on delivery / pickup (cash)</option><option>Pay on delivery / pickup (mobile money)</option></select>
           <p id="oerr" style="color:var(--red);font-weight:600;margin:10px 0 0;display:none"></p>
@@ -302,7 +349,7 @@ footer .fl{font-weight:700;font-size:1.2rem}
       <div class="info">
         <p><b>Phone</b>+233 00 000 0000</p>
         <p><b>Email</b>hello@finesfood.com</p>
-        <p><b>Address</b>Accra, Ghana</p>
+        <p><b>Address</b>Abelemkpe, Accra, Ghana</p>
         <h2 style="font-size:1.4rem;margin-top:26px">Opening Hours</h2>
         <ul class="hours">
           <li><span>Monday - Friday</span><span>10:00 AM - 10:00 PM</span></li>
@@ -339,10 +386,10 @@ footer .fl{font-weight:700;font-size:1.2rem}
 
 <footer>
   <div class="wrap">
-    <span class="fl">Fine’s Food</span>
+    <span class="fl">Fina’s Food</span>
     <span>+233 00 000 0000</span>
     <span>hello@finesfood.com</span>
-    <span>Accra, Ghana</span>
+    <span>Abelemkpe, Accra, Ghana</span>
   </div>
 </footer>
 
@@ -359,9 +406,9 @@ window.FINESFOOD_CONFIG = {
   var panel=document.getElementById('seasonalPanel'); if(!panel)return;
   function easterDate(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,day);}
   function getSeason(n){var m=n.getMonth()+1,d=n.getDate(),y=n.getFullYear();
-    if(m===3&&d===6)return ["Happy Independence Day, Ghana! 🇬🇭","Celebrate Ghana's special day with Fine's Food.","Look out for any owner-approved special offers."];
+    if(m===3&&d===6)return ["Happy Independence Day, Ghana! 🇬🇭","Celebrate Ghana's special day with Fina's Food.","Look out for any owner-approved special offers."];
     if(m===2&&d<=14)return ["Share the love this Valentine's season ❤️","Make time for good food and great company.","Look out for any owner-approved special offers."];
-    if(m===12&&d<=26)return ["Season's greetings from Fine's Food! 🎄","Celebrate the festive season with delicious food.","Look out for any owner-approved holiday offers."];
+    if(m===12&&d<=26)return ["Season's greetings from Fina's Food! 🎄","Celebrate the festive season with delicious food.","Look out for any owner-approved holiday offers."];
     if((m===12&&d>=27)||(m===1&&d<=5))return ["Happy New Year! 🎉","Wishing you a joyful year filled with good food.","Look out for any owner-approved New Year offers."];
     var e=easterDate(y),st=new Date(e),en=new Date(e);st.setDate(e.getDate()-7);en.setDate(e.getDate()+1);if(n>=st&&n<=en)return ["Happy Easter! 🐣","Wishing you and your family a peaceful Easter.","Look out for any owner-approved Easter offers."];
     return null;
@@ -371,7 +418,7 @@ window.FINESFOOD_CONFIG = {
   var cfg=window.FINESFOOD_CONFIG||{};if(!cfg.supabaseUrl||!cfg.supabaseAnonKey)return;
   var now=new Date().toISOString(),base=cfg.supabaseUrl.replace(/\/$/,'');
   fetch(base+'/rest/v1/seasonal_promotions?select=id,title,message,discount_percent,eligible_items,eligible_menu_ids,starts_at,ends_at&approved=eq.true&starts_at=lte.'+encodeURIComponent(now)+'&ends_at=gt.'+encodeURIComponent(now)+'&order=created_at.desc&limit=1',{headers:{apikey:cfg.supabaseAnonKey,Authorization:'Bearer '+cfg.supabaseAnonKey}})
-  .then(function(r){if(!r.ok)throw new Error('Promotion lookup failed');return r.json();}).then(function(rows){if(!rows||!rows.length)return;var p=rows[0];panel.classList.add('show');if(!season)document.getElementById('seasonalTitle').textContent=p.title||'Special offer at Fine’s Food';document.getElementById('seasonalMessage').textContent=p.message||'Enjoy this special offer at Fine’s Food.';var tag=document.getElementById('seasonalPromo');tag.textContent='Owner-approved offer: '+Number(p.discount_percent)+'% off · '+(p.eligible_items||'Selected items');tag.hidden=false;}).catch(function(){});
+  .then(function(r){if(!r.ok)throw new Error('Promotion lookup failed');return r.json();}).then(function(rows){if(!rows||!rows.length)return;var p=rows[0];panel.classList.add('show');if(!season)document.getElementById('seasonalTitle').textContent=p.title||'Special offer at Fina’s Food';document.getElementById('seasonalMessage').textContent=p.message||'Enjoy this special offer at Fina’s Food.';var tag=document.getElementById('seasonalPromo');tag.textContent='Owner-approved offer: '+Number(p.discount_percent)+'% off · '+(p.eligible_items||'Selected items');tag.hidden=false;}).catch(function(){});
 })();
 (function(){
   var views=['home','menu','order','contact'];
@@ -400,9 +447,9 @@ window.FINESFOOD_CONFIG = {
     ['Drinks',[['sobolo','Sobolo','Chilled hibiscus drink.',15],['juice','Fresh Fruit Juice','Pineapple, orange or watermelon.',20],['water','Bottled Water','500 ml.',8]]],
     ['Desserts',[['fruit','Fruit Salad','Seasonal fruits, served cold.',30],['ice','Ice Cream','Vanilla, chocolate or strawberry.',25]]]
   ];
-  var FEE=15, cart={}, mode='delivery', info={}, activePromotion=null, promoState='loading', orderSubmissionKey=crypto.randomUUID();
+  var DEMO_ZONES=[{name:'Abelemkpe (EXAMPLE)',fee:10},{name:'Dzorwulu (EXAMPLE)',fee:15},{name:'Madina (EXAMPLE)',fee:35}]; var selectedZone='Abelemkpe (EXAMPLE)', cart={}, mode='delivery', info={}, activePromotion=null, promoState='loading', orderSubmissionKey=crypto.randomUUID();
   MENU.forEach(function(c){c[1].forEach(function(i){info[i[0]]=i;});});
-  function money(n){return 'GH₵ '+Number(n||0).toFixed(2);}
+  function money(n){return 'GH₵ '+Number(n||0).toFixed(2);} function deliveryFee(){var z=DEMO_ZONES.find(function(x){return x.name===selectedZone;});return z?z.fee:0;}
   function validPhone(v){if(!/^\+?[0-9][0-9 ()-]*$/.test(v))return false;var digits=v.replace(/\D/g,'');return digits.length>=7&&digits.length<=15;}
   function escapeHTML(v){return String(v==null?'':v).replace(/[&<>\"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c];});}
   function promoTotals(ids){var eligible=0;ids.forEach(function(id){var raw=activePromotion&&Array.isArray(activePromotion.eligible_menu_ids)?activePromotion.eligible_menu_ids:[];if(!activePromotion||raw.length===0||raw.indexOf(id)!==-1){eligible+=info[id][3]*cart[id];}});var pct=activePromotion?Number(activePromotion.discount_percent)||0:0;var discount=Math.round(eligible*pct)/100;return {eligible:eligible,discount:discount};}
@@ -430,7 +477,7 @@ window.FINESFOOD_CONFIG = {
       h+='<div class="cl"><span class="nm">'+i[1]+'</span><span class="step"><button type="button" data-d="-1" data-id="'+id+'" aria-label="Remove one">−</button><span>'+cart[id]+'</span><button type="button" data-d="1" data-id="'+id+'" aria-label="Add one">+</button></span><b>'+money(i[3]*cart[id])+'</b></div>';
     });
     document.getElementById('clines').innerHTML=n?h:'<p class="empty">Your order is empty. Add something tasty from the menu.</p>';
-    var fee=(mode==='delivery'&&n)?FEE:0, discount=0, finalTotal=sub+fee, totalMarkup='';
+    var fee=(mode==='delivery'&&n)?deliveryFee():0, discount=0, finalTotal=sub+fee, totalMarkup='';
     if(n&&promoState==='ready'){var pt=promoTotals(ids);discount=pt.discount;finalTotal=Math.max(0,sub-discount+fee);totalMarkup='<div class=\"tot\"><span>Subtotal</span><span>'+money(sub)+'</span></div>'+(discount>0?'<div class=\"tot\"><span>Promotion'+(activePromotion&&activePromotion.title?' ('+escapeHTML(activePromotion.title)+')':'')+'</span><span>− '+money(discount)+'</span></div>':'')+(mode==='delivery'?'<div class=\"tot\"><span>Delivery fee</span><span>'+money(fee)+'</span></div>':'')+'<div class=\"tot g\"><span>Final total</span><span>'+money(finalTotal)+'</span></div>';}else if(n){totalMarkup='<p class=\"empty\">'+(promoState==='loading'?'Checking current approved offers…':'We could not verify current offers. Please try again shortly.')+'</p>';}
     document.getElementById('totals').innerHTML=n?totalMarkup:'';
     document.getElementById('count').textContent=n;
@@ -451,7 +498,7 @@ window.FINESFOOD_CONFIG = {
   document.getElementById('olist').addEventListener('click',change);
   document.getElementById('clines').addEventListener('click',change);
   document.getElementById('m-delivery').addEventListener('click',function(){mode='delivery';drawCart();});
-  document.getElementById('m-pickup').addEventListener('click',function(){mode='pickup';drawCart();});
+  document.getElementById('m-pickup').addEventListener('click',function(){mode='pickup';drawCart();}); document.getElementById('deliveryZone').addEventListener('change',function(){selectedZone=this.value;drawCart();});
   document.getElementById('floatbar').addEventListener('click',function(){document.getElementById('cart').scrollIntoView({behavior:'smooth'});});
   document.getElementById('place').addEventListener('click',async function(){
     var ids=Object.keys(cart).filter(function(k){return cart[k]>0;}), err=document.getElementById('oerr');
@@ -459,17 +506,17 @@ window.FINESFOOD_CONFIG = {
     var msg='';
     if(!ids.length)msg='Add at least one item to your order.';
     else if(!nm||!validPhone(ph))msg='Please enter your name and a valid phone number (7–15 digits).';
-    else if(mode==='delivery'&&ad.length<5)msg='Please enter a complete delivery address.';
+    else if(mode==='delivery'&&!document.getElementById('deliveryZone').value)msg='Please select a delivery area.'; else if(mode==='delivery'&&ad.length<5)msg='Please enter a complete delivery address.';
     if(msg){err.textContent=msg;err.style.display='block';return;}
     err.style.display='none';
     if(promoState!=='ready'){err.textContent='Please wait while we verify the current promotion and checkout total.';err.style.display='block';return;}
     if(DEMO_MODE){
       var demoSubtotal=ids.reduce(function(sum,id){return sum+info[id][3]*cart[id];},0);
-      var demoFee=(mode==='delivery'&&ids.length)?FEE:0;
+      var demoFee=(mode==='delivery'&&ids.length)?deliveryFee():0;
       var demoTotal=demoSubtotal+demoFee;
       var demoRef='DEMO-'+Math.random().toString(36).slice(2,8).toUpperCase();
       var demoOk=document.getElementById('oconfirm');
-      demoOk.innerHTML='<b style="color:var(--red);font-size:1.2rem">Demonstration order '+demoRef+'</b><p>Thank you, '+escapeHTML(nm)+'. This is a simulation only. No order was sent to Fine’s Food and no customer information was saved.</p><div class="totals" style="margin-top:14px"><div class="tot"><span>Item subtotal</span><b>'+money(demoSubtotal)+'</b></div><div class="tot"><span>Delivery fee</span><b>'+money(demoFee)+'</b></div><div class="tot g"><span>Simulated total</span><b>'+money(demoTotal)+'</b></div></div><p class="empty">Demo calculation only — not a real payment request.</p><button class="btn solid" id="again" type="button">Start a new demonstration order</button>';
+      demoOk.innerHTML='<b style="color:var(--red);font-size:1.2rem">Demonstration order '+demoRef+'</b><p>Thank you, '+escapeHTML(nm)+'. This is a simulation only. No order was sent to Fina’s Food and no customer information was saved.</p><div class="totals" style="margin-top:14px"><div class="tot"><span>Item subtotal</span><b>'+money(demoSubtotal)+'</b></div><div class="tot"><span>Delivery fee</span><b>'+money(demoFee)+'</b></div><div class="tot g"><span>Simulated total</span><b>'+money(demoTotal)+'</b></div></div><p class="empty">Demo calculation only — not a real payment request.</p><button class="btn solid" id="again" type="button">Start a new demonstration order</button>';
       demoOk.classList.add('show');document.getElementById('cartform').style.display='none';
       document.getElementById('again').addEventListener('click',function(){cart={};orderSubmissionKey=crypto.randomUUID();demoOk.classList.remove('show');document.getElementById('cartform').style.display='block';redraw();});
       document.getElementById('floatbar').classList.remove('show');document.getElementById('cart').scrollIntoView({behavior:'smooth'});return;
@@ -498,7 +545,7 @@ window.FINESFOOD_CONFIG = {
       var ok=document.getElementById('oconfirm');
       var serverSubtotal=Number(result.subtotal)||0, serverDiscount=Number(result.discount_amount)||0, serverFee=Number(result.delivery_fee)||0, serverTotal=Number(result.total);
       if(!Number.isFinite(serverTotal))throw new Error('The order was saved, but the server did not return a valid final total. Please contact the restaurant with your order reference.');
-      ok.innerHTML='<b style=\"color:var(--red);font-size:1.2rem\">Order '+escapeHTML(result.order_number||'received')+'</b><br>Thank you, '+escapeHTML(nm)+'! Your order has been securely submitted. The restaurant will call '+escapeHTML(ph)+' to confirm.'+'<div class=\"totals\" style=\"margin-top:14px\"><div class=\"tot\"><span>Item subtotal</span><b>'+money(serverSubtotal)+'</b></div>'+(serverDiscount>0?'<div class=\"tot\"><span>'+escapeHTML(result.promotion_title||'Promotion')+' discount</span><b>− '+money(serverDiscount)+'</b></div>':'')+'<div class=\"tot\"><span>Delivery fee</span><b>'+money(serverFee)+'</b></div><div class=\"tot g\"><span>Final amount</span><b>'+money(serverTotal)+'</b></div></div><p class=\"empty\">The final amount above was calculated by Fine’s Food’s server.</p><br><button class=\"btn solid\" id=\"again\" type=\"button\">Start a new order</button>';
+      ok.innerHTML='<b style=\"color:var(--red);font-size:1.2rem\">Order '+escapeHTML(result.order_number||'received')+'</b><br>Thank you, '+escapeHTML(nm)+'! Your order has been securely submitted. Fina’s Food will call '+escapeHTML(ph)+' to confirm.'+'<div class=\"totals\" style=\"margin-top:14px\"><div class=\"tot\"><span>Item subtotal</span><b>'+money(serverSubtotal)+'</b></div>'+(serverDiscount>0?'<div class=\"tot\"><span>'+escapeHTML(result.promotion_title||'Promotion')+' discount</span><b>− '+money(serverDiscount)+'</b></div>':'')+'<div class=\"tot\"><span>Delivery fee</span><b>'+money(serverFee)+'</b></div><div class=\"tot g\"><span>Final amount</span><b>'+money(serverTotal)+'</b></div></div><p class=\"empty\">The final amount above was calculated by Fina’s Food’s server.</p><br><button class=\"btn solid\" id=\"again\" type=\"button\">Start a new order</button>';
       ok.classList.add('show');document.getElementById('cartform').style.display='none';
       document.getElementById('again').addEventListener('click',function(){
         cart={};orderSubmissionKey=crypto.randomUUID();ok.classList.remove('show');document.getElementById('cartform').style.display='block';redraw();
