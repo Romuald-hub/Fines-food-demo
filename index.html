@@ -202,13 +202,60 @@ footer .fl{font-weight:700;font-size:1.2rem}
   .oi{flex-wrap:wrap}
   .oi .step{margin-left:auto}
 }
+
+/* Final mobile usability pass: compact header, clearer demo notice and balanced home layout. */
+.nav-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:12px;width:44px;height:42px;padding:10px;cursor:pointer}
+.nav-toggle span{display:block;height:2px;background:var(--red);border-radius:2px;margin:4px 0}
+.demo-notice{background:#fff4d6;color:#553600;border-bottom:1px solid #e8c56e;padding:9px 18px;text-align:center;font-size:.88rem;line-height:1.45;font-weight:500}
+.demo-notice strong{font-weight:800;text-transform:uppercase;letter-spacing:.015em}
+.seasonal-panel h2{color:#fff}
+.seasonal-panel p{color:#fff}
+@media(max-width:760px){
+  header{position:sticky;top:0}
+  .bar{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;align-items:center;gap:10px;padding:9px 0}
+  .logo{font-size:1.22rem;line-height:1.2;white-space:nowrap}
+  .nav-toggle{display:block;grid-column:2;grid-row:1}
+  .ar{grid-column:3;grid-row:1;margin:0;justify-self:end}
+  .bar .btn.top{display:none}
+  nav#mainNav{display:none;grid-column:1/-1;grid-row:2;width:100%;order:initial;padding:6px 0 2px;border-top:1px solid var(--line);grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px}
+  nav#mainNav.open{display:grid}
+  nav#mainNav a.link{display:block;text-align:center;padding:10px 6px;border:1px solid var(--line);border-radius:10px;font-size:.88rem;white-space:nowrap}
+  nav#mainNav a.link.on{background:var(--soft);border-color:var(--red)}
+  .demo-notice{padding:8px 14px;font-size:.76rem;line-height:1.4;text-align:left}
+  .demo-notice strong{display:inline}
+  .wrap{padding-left:16px;padding-right:16px}
+  #v-home .hero{min-height:0;padding:28px 20px 24px;margin-top:14px;border-radius:18px;background-position:center 45%}
+  #v-home .hero > div{width:100%;max-width:none}
+  #v-home .hero h1{font-size:clamp(1.9rem,8vw,2.45rem);line-height:1.08;letter-spacing:-.04em}
+  #v-home .hero p{font-size:.98rem;line-height:1.5;margin:12px 0 20px}
+  #v-home .hero .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #v-home .hero .actions .btn{min-width:0;min-height:48px;padding:11px 9px;font-size:.9rem}
+  #v-home .hero .actions .btn.solid{grid-column:1/-1}
+  .seasonal-panel{margin:16px auto 22px;padding:17px 17px;border-radius:16px}
+  .seasonal-panel h2{font-size:1.25rem;line-height:1.2;margin-bottom:9px}
+  .seasonal-panel p{font-size:.94rem;line-height:1.5}
+  #v-home section{padding:22px 0}
+  main{padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  footer{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:380px){
+  .logo{font-size:1.08rem}
+  .demo-notice{font-size:.72rem}
+  #v-home .hero{padding:24px 16px}
+  #v-home .hero h1{font-size:1.85rem}
+  #v-home .hero .actions{grid-template-columns:1fr}
+  #v-home .hero .actions .btn.solid{grid-column:auto}
+}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#home">Fina’s Food</a>
-    <nav aria-label="Main">
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="mainNav" aria-label="Main">
       <a class="link" data-v="home" href="#home">Home</a>
       <a class="link" data-v="menu" href="#menu">Menu</a>
       <a class="link" data-v="order" href="#order">Order Online</a>
@@ -221,7 +268,7 @@ footer .fl{font-weight:700;font-size:1.2rem}
   </div>
 </header>
 
-<div role="status" style="background:#fff0c2;color:#5b3900;border-bottom:2px solid #d39a21;padding:12px 18px;text-align:center;font-weight:700">CUSTOMER DEMO ONLY — Orders and bookings are simulated. Delivery areas and charges are EXAMPLES ONLY. Do not enter real personal details or payment information.</div>
+<div class="demo-notice" role="status"><strong>Customer demo only.</strong> Orders and bookings are simulated. Delivery areas and charges are examples. Do not enter real personal or payment details.</div>
 <main>
 <!-- HOME -->
 <div class="view" id="v-home">
@@ -437,6 +484,17 @@ window.FINESFOOD_CONFIG = {
     if(cart)drawCart();
   }
   window.addEventListener('hashchange',show);
+  var navToggle=document.getElementById('navToggle'), mainNav=document.getElementById('mainNav');
+  if(navToggle&&mainNav){
+    navToggle.addEventListener('click',function(){
+      var opened=mainNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded',String(opened));
+      navToggle.setAttribute('aria-label',opened?'Close navigation':'Open navigation');
+    });
+    mainNav.addEventListener('click',function(e){
+      if(e.target.closest('a')){mainNav.classList.remove('open');navToggle.setAttribute('aria-expanded','false');navToggle.setAttribute('aria-label','Open navigation');}
+    });
+  }
   show();
 
 
