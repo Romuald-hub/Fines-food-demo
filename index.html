@@ -380,6 +380,139 @@ footer .fl{font-weight:700;font-size:1.2rem}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* Refined layout requested: brand row above compact navigation on phones. */
+@media(max-width:760px){
+  header .wrap.bar{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 46px;
+    grid-template-rows:auto auto;
+    align-items:center;
+    gap:7px 10px;
+    padding:10px 0 8px;
+  }
+  header .logo{
+    grid-column:1;
+    grid-row:1;
+    justify-self:start;
+    font-size:1.28rem;
+    line-height:1.2;
+    letter-spacing:-.035em;
+    white-space:nowrap;
+  }
+  header .nav-toggle{display:none!important}
+  header .ar{
+    grid-column:2;
+    grid-row:1;
+    justify-self:end;
+    margin:0;
+  }
+  header nav#mainNav{
+    display:grid!important;
+    grid-column:1/-1;
+    grid-row:2;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:4px;
+    width:100%;
+    margin:0;
+    padding:7px 0 0;
+    border-top:1px solid var(--line);
+  }
+  header nav#mainNav a.link{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-width:0;
+    min-height:34px;
+    padding:5px 2px;
+    border:0;
+    border-bottom:2px solid transparent;
+    border-radius:0;
+    background:transparent;
+    font-size:clamp(.64rem,2.8vw,.76rem);
+    line-height:1.15;
+    font-weight:600;
+    text-align:center;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  header nav#mainNav a.link.on{
+    background:transparent;
+    border-color:var(--red);
+  }
+  .demo-notice{font-size:.7rem;line-height:1.35;padding:7px 12px}
+  .page-title{padding:20px 0 4px}
+  .page-title h1{font-size:1.75rem}
+  .page-title p{font-size:.86rem;line-height:1.45}
+  #v-menu .favs{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  #v-menu .fav{padding:6px;border-radius:11px}
+  #v-menu .fav .pic{height:clamp(76px,24vw,112px);border-radius:8px}
+  #v-menu .menu-block{padding:10px 0}
+  #v-menu .menu-block h2{font-size:1.14rem;padding-bottom:6px;margin-bottom:5px}
+  #v-menu .item{padding:9px 10px;margin:7px 0;gap:8px;border-radius:11px}
+  #v-menu .item h3{font-size:.86rem;line-height:1.25}
+  #v-menu .item p{font-size:.73rem;line-height:1.35}
+  #v-menu .item .p{font-size:.84rem}
+  #v-order .page-title{padding-top:17px}
+  #v-order .order{gap:11px;padding:5px 0 24px}
+  #v-order .ocat h2{font-size:1.12rem;margin-top:12px;padding-bottom:6px}
+  #v-order .oi{padding:9px 10px;margin:7px 0;gap:8px;border-radius:11px}
+  #v-order .oi h3{font-size:.87rem;line-height:1.25}
+  #v-order .oi p{font-size:.75rem;line-height:1.35}
+  #v-order .oi .pr{font-size:.84rem}
+  #v-order .add{min-height:35px;padding:6px 12px;font-size:.8rem}
+  #v-order .cart{padding:13px;border-radius:15px}
+  #v-order .cart h2{font-size:1.22rem;margin-bottom:9px}
+  #v-order .eta{font-size:.8rem;margin:5px 0 2px}
+  #v-order .empty{padding:7px 0;font-size:.88rem;line-height:1.45}
+  #v-order .cl{padding:7px 0;gap:7px}
+  #v-order .cl .nm{font-size:.82rem}
+  #v-order .cl .step button{width:32px;height:32px;min-width:32px;min-height:32px;flex-basis:32px}
+  #v-order .tot{font-size:.82rem;padding:3px 0}
+  #v-order .tot.g{font-size:1.02rem}
+  #v-order .cart label{font-size:.82rem;margin-top:10px}
+  #v-order .cart input,#v-order .cart select,#v-order .cart textarea{padding:9px 11px;min-height:42px;font-size:16px}
+  #v-order .cart textarea{min-height:68px}
+  #v-order .cart .v-note{font-size:.72rem;line-height:1.35}
+  #v-order .cart .btn{min-height:44px;padding:10px 14px;font-size:.88rem}
+  #v-contact .contact{gap:13px;padding-top:10px}
+  #v-contact .info p{font-size:.85rem;margin-bottom:10px}
+  #v-contact .info b{font-size:.9rem}
+  #v-contact .form{padding:14px;border-radius:14px}
+  #v-contact .form h2{font-size:1.25rem}
+  #v-contact .form label{font-size:.82rem;margin:9px 0 3px}
+  #v-contact .form input,#v-contact .form select,#v-contact .form textarea{min-height:42px;padding:9px 11px;font-size:16px}
+  #v-contact .form textarea{min-height:66px}
+  #v-contact .form .btn{min-height:44px;margin-top:12px;font-size:.88rem}
+}
+@media(max-width:390px){
+  header .logo{font-size:1.16rem}
+  header nav#mainNav{gap:2px}
+  header nav#mainNav a.link{font-size:.63rem;padding-left:1px;padding-right:1px}
+  #v-menu .item{padding:8px}
+  #v-menu .item h3{font-size:.82rem}
+  #v-menu .item p{font-size:.7rem}
+  #v-menu .item .p{font-size:.8rem}
+}
+/* Balanced desktop/tablet content width and two-column checkout. */
+@media(min-width:761px){
+  .wrap{max-width:1160px;padding-left:30px;padding-right:30px}
+  .bar{min-height:76px;gap:22px}
+  .logo{font-size:1.8rem}
+  nav{gap:clamp(16px,2.3vw,30px)}
+  nav a.link{font-size:.94rem}
+  .hero{min-height:410px}
+  .menu-cols{gap:0 36px}
+  .order{grid-template-columns:minmax(0,1.15fr) minmax(340px,.85fr);gap:30px}
+  .cart{padding:22px}
+  .contact{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px}
+}
+@media(min-width:1200px){
+  .wrap{max-width:1200px}
+  .hero{padding-left:64px}
+  .order{gap:40px}
+}
+
 </style>
 </head>
 <body>
