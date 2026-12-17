@@ -1,5 +1,13 @@
-# Fine's Food — Public demonstration
+# Fina’s Food — Customer Preview
 
-This branch contains only a customer-facing static demonstration. It is intentionally disconnected from Supabase and does not send or save orders or bookings. Do not enter real customer information or payment details.
+This is a separate, customer-facing demonstration branch for Fina’s Food in Abelemkpe, Accra.
 
-The admin dashboard, database schema, Edge Functions, and secrets are not included in this Pages demo.
+- Includes customer pages only: Home, Menu, Order Online, and Contact / Table Booking.
+- Orders and bookings are simulated in the browser only. Nothing is submitted to a restaurant system or saved.
+- Delivery areas and GH₵ delivery amounts are **EXAMPLE ONLY** placeholders for demonstrating the checkout flow. They are not Fina’s actual delivery prices.
+- No admin dashboard, database schema, backend functions, or private credentials are included.
+- The responsive mobile layout is included and should adapt to phone screens.
+
+Do not enter real customer details or payment information.
+
+This is an isolated preview branch. The repository’s `main` branch and the private production project have not been changed.
