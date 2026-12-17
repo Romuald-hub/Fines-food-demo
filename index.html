@@ -255,6 +255,131 @@ footer .fl{font-weight:700;font-size:1.2rem}
   #v-home .hero .actions{grid-template-columns:1fr}
   #v-home .hero .actions .btn.solid{grid-column:auto}
 }
+
+/* Complete phone layout pass: navigation, menu, cart, checkout and booking. */
+@media(max-width:760px){
+  html,body{max-width:100%;overflow-x:clip}
+  body{font-size:15px}
+  .wrap{width:100%;max-width:100%;padding-left:15px;padding-right:15px}
+  header{top:0}
+  header .wrap.bar{display:grid;grid-template-columns:minmax(0,1fr) 42px 44px;gap:8px;align-items:center;padding:9px 0}
+  .logo{min-width:0;font-size:clamp(1.02rem,4.7vw,1.22rem);line-height:1.15;white-space:nowrap;letter-spacing:-.035em}
+  .nav-toggle{grid-column:2;grid-row:1;width:42px;height:42px;padding:9px;display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(83,24,30,.05)}
+  .nav-toggle span{height:2px;width:100%;margin:0}
+  .ar{grid-column:3;grid-row:1;justify-self:end;display:flex;gap:0;margin:0;order:initial}
+  .cartbtn{width:42px;height:42px}
+  .bar .btn.top{display:none}
+  nav#mainNav{display:none;grid-column:1/-1;grid-row:2;order:initial;width:100%;padding:9px 0 2px;margin-top:2px;border-top:1px solid var(--line);grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  nav#mainNav.open{display:grid}
+  nav#mainNav a.link{display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 6px;border:1px solid var(--line);border-radius:11px;font-size:.86rem;line-height:1.2;white-space:normal}
+  nav#mainNav a.link.on{background:var(--soft);border-color:var(--red)}
+  .demo-notice{padding:8px 13px;font-size:.74rem;line-height:1.4;text-align:left;overflow-wrap:anywhere}
+  .demo-notice strong{display:inline;font-size:.75rem}
+  main{min-width:0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .view,.view>.wrap{min-width:0}
+  .page-title{padding:24px 0 5px}
+  .page-title h1{font-size:clamp(1.8rem,7vw,2.15rem);line-height:1.12}
+  .page-title p{font-size:.94rem;line-height:1.5}
+  .v-note{font-size:.78rem;line-height:1.45}
+  #v-home .hero{min-height:0;padding:27px 18px 22px;margin-top:13px;border-radius:18px;background-position:center 45%}
+  #v-home .hero>div{width:100%;max-width:none;min-width:0}
+  #v-home .hero h1{font-size:clamp(1.85rem,8vw,2.4rem);line-height:1.08;letter-spacing:-.045em;overflow-wrap:normal}
+  #v-home .hero p{font-size:.96rem;line-height:1.5;margin:12px 0 18px}
+  #v-home .hero .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;width:100%}
+  #v-home .hero .actions .btn{display:flex;align-items:center;justify-content:center;min-width:0;min-height:48px;padding:10px 8px;font-size:.88rem;line-height:1.25;text-align:center}
+  #v-home .hero .actions .btn.solid{grid-column:1/-1}
+  #v-home .seasonal-panel{display:none;margin:15px auto 18px;padding:16px 16px;border-radius:15px;min-width:0;overflow:hidden}
+  #v-home .seasonal-panel.show{display:block}
+  #v-home .seasonal-panel h2{display:block;width:100%;max-width:100%;font-size:clamp(1.02rem,4.5vw,1.2rem);line-height:1.3;letter-spacing:-.02em;margin:0 0 9px;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+  #v-home .seasonal-panel p{font-size:.88rem;line-height:1.45;margin:6px 0;overflow-wrap:anywhere}
+  #v-home .seasonal-panel .season-note{font-size:.82rem}
+  #v-home .seasonal-panel .promo-tag[hidden]{display:none!important}
+  #v-home section{padding:20px 0}
+  #v-home h2{font-size:1.55rem;line-height:1.2}
+  .favs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+  .fav{min-width:0;padding:12px;border-radius:16px}
+  .fav .pic{height:clamp(150px,48vw,205px)}
+  .fav h3{font-size:1.08rem}
+  .menu-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  .menu-block{min-width:0;padding:16px 0}
+  .menu-block h2{font-size:1.35rem;line-height:1.2;padding-bottom:9px}
+  .item{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:12px 11px;margin:9px 0;border-radius:13px}
+  .item>div{min-width:0;flex:1}
+  .item h3{font-size:.94rem;line-height:1.3;overflow-wrap:anywhere}
+  .item p{font-size:.8rem;line-height:1.4;margin-top:4px}
+  .item .p{flex:0 0 auto;font-size:.94rem;white-space:nowrap}
+  #v-menu .wrap>div[style*="display:flex"]{display:grid!important;grid-template-columns:1fr;gap:9px!important}
+  #v-menu .wrap>div[style*="display:flex"] .btn{width:100%;text-align:center}
+  .order{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:8px 0 28px;min-width:0}
+  #olist,.ocat{min-width:0;width:100%}
+  .ocat h2{font-size:1.3rem;line-height:1.2;margin:15px 0 8px;padding-bottom:8px}
+  .oi{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0;padding:12px 10px;margin:8px 0;border-radius:13px}
+  .oi>div:first-child{min-width:0;flex:1}
+  .oi h3{font-size:.94rem;line-height:1.3;overflow-wrap:anywhere}
+  .oi p{font-size:.79rem;line-height:1.4;margin:4px 0}
+  .oi .pr{font-size:.9rem}
+  .oi .step{flex:0 0 auto;gap:7px}
+  .oi .step button,.step button{width:38px;height:38px;min-width:38px;min-height:38px;flex:0 0 38px}
+  .add{min-height:40px;padding:8px 13px;font-size:.85rem}
+  .cart{position:static;top:auto;width:100%;min-width:0;padding:15px;border-radius:16px;box-shadow:0 8px 24px rgba(83,24,30,.06);scroll-margin-top:12px}
+  .cart h2{font-size:1.35rem}
+  .seg{border-radius:10px}
+  .seg button{min-width:0;min-height:46px;padding:10px 6px;font-size:.9rem}
+  .eta{font-size:.82rem;line-height:1.4}
+  #clines{min-width:0}
+  .cl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px;padding:10px 0}
+  .cl .nm{min-width:0;font-size:.86rem;overflow-wrap:anywhere}
+  .cl .step{gap:6px}
+  .cl .step button{width:34px;height:34px;min-width:34px;min-height:34px;flex:0 0 34px}
+  .cl>b{grid-column:2;justify-self:end;font-size:.88rem}
+  .tot{gap:10px;font-size:.88rem;line-height:1.4}
+  .tot span:last-child,.tot b{white-space:nowrap}
+  .tot.g{font-size:1.08rem}
+  .cart label,.form label{font-size:.86rem;margin-top:13px}
+  input,select,textarea{width:100%;max-width:100%;min-width:0;min-height:46px;padding:11px 12px;font-size:16px;border-radius:10px}
+  textarea{min-height:84px;resize:vertical}
+  .cart .btn,.form .btn{min-height:48px;padding:12px 16px;font-size:.94rem}
+  .contact{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:14px 0 28px}
+  .info{min-width:0}
+  .info p{font-size:.92rem;overflow-wrap:anywhere}
+  .info b{font-size:.98rem}
+  .hours li{align-items:flex-start;gap:5px 12px;font-size:.82rem;flex-wrap:wrap}
+  .hours li span:last-child{font-weight:600}
+  .form{min-width:0;padding:16px;border-radius:16px}
+  .form h2{font-size:1.4rem}
+  .row{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+  .ok{padding:14px;font-size:.9rem;overflow-wrap:anywhere}
+  .floatbar.show{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;width:auto;padding:11px 16px;border:0;border-radius:14px;background:var(--red);color:#fff;box-shadow:0 8px 28px rgba(75,20,25,.28);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+  #v-order{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+  footer{margin-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  footer .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding-top:17px;padding-bottom:17px;font-size:.84rem;overflow-wrap:anywhere}
+  footer .fl{font-size:1.08rem}
+}
+@media(max-width:390px){
+  header .wrap.bar{grid-template-columns:minmax(0,1fr) 40px 42px;gap:6px}
+  .logo{font-size:1.02rem}
+  .nav-toggle{width:40px;height:40px}
+  .cartbtn{width:40px;height:40px}
+  .demo-notice{font-size:.7rem}
+  #v-home .hero{padding:23px 15px 19px}
+  #v-home .hero h1{font-size:1.82rem}
+  #v-home .hero .actions{grid-template-columns:minmax(0,1fr)}
+  #v-home .hero .actions .btn.solid{grid-column:auto}
+  .item{gap:7px;padding:11px 9px}
+  .item .p{font-size:.86rem}
+  .oi{gap:7px;padding:11px 8px}
+  .oi .step{gap:5px}
+  .oi .step button{width:34px;height:34px;min-width:34px;min-height:34px;flex-basis:34px}
+}
+@media(min-width:761px) and (max-width:1020px){
+  .order{gap:22px}
+  .cart{padding:18px}
+  .menu-cols{gap:0 24px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
