@@ -203,6 +203,15 @@ footer .fl{font-weight:700;font-size:1.2rem}
   .oi .step{margin-left:auto}
 }
 
+/* Fix hidden seasonal promo placeholder and tighten greeting typography on phones. */
+.seasonal-panel .promo-tag[hidden]{display:none!important}
+@media(max-width:760px){
+  #v-home .seasonal-panel{padding:16px 17px;margin:16px auto 20px;min-height:0}
+  #v-home .seasonal-panel h2{font-size:1.12rem;line-height:1.28;letter-spacing:-.015em;margin:0 0 9px;overflow-wrap:break-word}
+  #v-home .seasonal-panel p{font-size:.9rem;line-height:1.45;margin:6px 0}
+  #v-home .seasonal-panel .season-note{font-size:.84rem}
+  #v-home .seasonal-panel .promo-tag{width:max-content;max-width:100%;white-space:normal}
+}
 /* Final mobile usability pass: compact header, clearer demo notice and balanced home layout. */
 .nav-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:12px;width:44px;height:42px;padding:10px;cursor:pointer}
 .nav-toggle span{display:block;height:2px;background:var(--red);border-radius:2px;margin:4px 0}
