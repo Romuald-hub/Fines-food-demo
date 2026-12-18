@@ -1,0 +1,21 @@
+name: Responsive viewport checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [chatgpt/mobile-responsive-brief-2026-12-18]
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+        env:
+          CI: true
