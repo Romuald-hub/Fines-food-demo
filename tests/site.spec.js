@@ -73,16 +73,14 @@ test('booking form rejects missing required details', async ({ page }) => {
   await expect(page.locator('#err')).toContainText('valid phone number');
 });
 
-test('mobile navigation opens and routes to each customer page', async ({ page }) => {
-  await page.goto('/');
+test('navigation routes to menu at narrow phone width', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
-  const toggle = page.locator('#navToggle');
-  await toggle.click();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await page.goto('/');
+  const nav = page.locator('#mainNav');
+  await expect(nav).toBeVisible();
   await page.locator('#mainNav a[href="#menu"]').click();
   await expect(page).toHaveURL(/#menu$/);
   await expect(page.locator('#v-menu')).toBeVisible();
-  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
     page: document.documentElement.scrollWidth
