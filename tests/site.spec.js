@@ -75,6 +75,7 @@ test('booking form rejects missing required details', async ({ page }) => {
 
 test('mobile navigation opens and routes to each customer page', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
+  await page.setViewportSize({ width: 320, height: 740 });
   await page.goto('/');
   const toggle = page.locator('#navToggle');
   await toggle.click();
@@ -96,7 +97,8 @@ test('favorite food images load or show an explicit unavailable fallback', async
   await expect(images).toHaveCount(3);
   for (const img of await images.all()) {
     await expect(img).toHaveAttribute('alt', /.+/);
-    await expect(img).toHaveJSProperty('complete', true);
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate(el => el.complete || el.parentElement.classList.contains('image-unavailable'))).toBeTruthy();
     const state = await img.evaluate(el => ({
       loaded: el.naturalWidth > 0,
       fallback: el.parentElement.classList.contains('image-unavailable'),
