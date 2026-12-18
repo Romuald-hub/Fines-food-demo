@@ -74,9 +74,8 @@ test('booking form rejects missing required details', async ({ page }) => {
 });
 
 test('mobile navigation opens and routes to each customer page', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 740 });
-  await page.setViewportSize({ width: 320, height: 740 });
   await page.goto('/');
+  await page.setViewportSize({ width: 320, height: 740 });
   const toggle = page.locator('#navToggle');
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
