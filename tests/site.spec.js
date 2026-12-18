@@ -104,3 +104,85 @@ test('favorite food images load or show an explicit unavailable fallback', async
     expect(state.loaded || state.fallback, `Image should load or show fallback; source=${state.source}`).toBeTruthy();
   }
 });
+
+test('checkout rejects a phone number with too few digits', async ({ page }) => {
+  await page.goto('/#order');
+  await page.locator('#olist button.add').first().click();
+  await page.locator('#oname').fill('Test Customer');
+  await page.locator('#ophone').fill('123456');
+  await page.locator('#oaddr').fill('House 12, Madina');
+  await page.locator('#place').click();
+  await expect(page.locator('#oerr')).toBeVisible();
+  await expect(page.locator('#oerr')).toContainText('valid phone number');
+  await expect(page.locator('#oconfirm')).not.toBeVisible();
+});
+
+test('checkout rejects letters in a phone number', async ({ page }) => {
+  await page.goto('/#order');
+  await page.locator('#olist button.add').first().click();
+  await page.locator('#oname').fill('Test Customer');
+  await page.locator('#ophone').fill('024ABC1234');
+  await page.locator('#oaddr').fill('House 12, Madina');
+  await page.locator('#place').click();
+  await expect(page.locator('#oerr')).toBeVisible();
+  await expect(page.locator('#oerr')).toContainText('valid phone number');
+});
+
+test('checkout requires a complete delivery address', async ({ page }) => {
+  await page.goto('/#order');
+  await page.locator('#olist button.add').first().click();
+  await page.locator('#oname').fill('Test Customer');
+  await page.locator('#ophone').fill('0241234567');
+  await page.locator('#oaddr').fill('abc');
+  await page.locator('#place').click();
+  await expect(page.locator('#oerr')).toBeVisible();
+  await expect(page.locator('#oerr')).toContainText('complete delivery address');
+});
+
+test('checkout rejects an empty basket', async ({ page }) => {
+  await page.goto('/#order');
+  await page.locator('#oname').fill('Test Customer');
+  await page.locator('#ophone').fill('0241234567');
+  await page.locator('#place').click();
+  await expect(page.locator('#oerr')).toBeVisible();
+  await expect(page.locator('#oerr')).toContainText('Add at least one item');
+  await expect(page.locator('#oconfirm')).not.toBeVisible();
+});
+
+test('quantity limit prevents adding more than 30 of one item', async ({ page }) => {
+  await page.goto('/#order');
+  for (let i = 0; i < 30; i++) {
+    await page.locator('#olist button[data-id="jollof"][data-d="1"]').click();
+  }
+  await expect(page.locator('#olist .oi').filter({ hasText: 'Jollof Rice with Chicken' }).locator('.step span').first()).toHaveText('30');
+  await page.locator('#olist button[data-id="jollof"][data-d="1"]').click();
+  await expect(page.locator('#oerr')).toBeVisible();
+  await expect(page.locator('#oerr')).toContainText('maximum quantity');
+  await expect(page.locator('#count')).toHaveText('30');
+});
+
+test('pickup can be simulated without entering a delivery address', async ({ page }) => {
+  await page.goto('/#order');
+  await page.locator('#olist button.add').first().click();
+  await page.locator('#m-pickup').click();
+  await page.locator('#oname').fill('Pickup Customer');
+  await page.locator('#ophone').fill('0241234567');
+  await page.locator('#place').click();
+  await expect(page.locator('#oconfirm')).toBeVisible();
+  await expect(page.locator('#oconfirm')).toContainText('simulation only');
+  await expect(page.locator('#oconfirm')).toContainText('GH₵ 75.00');
+});
+
+test('starting a new demo order resets the previous simulated order', async ({ page }) => {
+  await page.goto('/#order');
+  await page.locator('#olist button.add').first().click();
+  await page.locator('#oname').fill('First Customer');
+  await page.locator('#ophone').fill('0241234567');
+  await page.locator('#oaddr').fill('House 12, Madina');
+  await page.locator('#place').click();
+  await expect(page.locator('#oconfirm')).toBeVisible();
+  await page.locator('#oconfirm button#again').click();
+  await expect(page.locator('#cartform')).toBeVisible();
+  await expect(page.locator('#count')).toHaveText('0');
+  await expect(page.locator('#oconfirm')).not.toBeVisible();
+});
