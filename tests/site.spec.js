@@ -186,3 +186,61 @@ test('starting a new demo order resets the previous simulated order', async ({ p
   await expect(page.locator('#count')).toHaveText('0');
   await expect(page.locator('#oconfirm')).not.toBeVisible();
 });
+
+test('tampered delivery area is rejected instead of receiving a zero fee', async ({ page }) => {
+  await page.goto('/#order');
+  await page.locator('#olist button.add').first().click();
+  await page.locator('#oname').fill('Test Customer');
+  await page.locator('#ophone').fill('0241234567');
+  await page.locator('#oaddr').fill('House 12, Abelemkpe');
+  await page.locator('#deliveryZone').evaluate(el => {
+    el.value = 'Unknown Area';
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await page.locator('#place').click();
+  await expect(page.locator('#oerr')).toBeVisible();
+  await expect(page.locator('#oerr')).toContainText('valid delivery area');
+  await expect(page.locator('#oconfirm')).not.toBeVisible();
+});
+
+test('changing displayed menu price does not change demo order calculation', async ({ page }) => {
+  await page.goto('/#order');
+  await page.locator('#olist button.add').first().click();
+  await page.locator('#olist .oi .pr').first().evaluate(el => { el.textContent = 'GH₵ 0.01'; });
+  await page.locator('#oname').fill('Test Customer');
+  await page.locator('#ophone').fill('0241234567');
+  await page.locator('#oaddr').fill('House 12, Abelemkpe');
+  await page.locator('#place').click();
+  await expect(page.locator('#oconfirm')).toBeVisible();
+  await expect(page.locator('#oconfirm')).toContainText('GH₵ 85.00');
+  await expect(page.locator('#oconfirm')).not.toContainText('GH₵ 10.01');
+});
+
+test('customer name is rendered as text and cannot inject HTML', async ({ page }) => {
+  await page.goto('/#order');
+  await page.locator('#olist button.add').first().click();
+  await page.locator('#oname').fill('<img src=x onerror=alert(1)>');
+  await page.locator('#ophone').fill('0241234567');
+  await page.locator('#oaddr').fill('House 12, Abelemkpe');
+  await page.locator('#place').click();
+  await expect(page.locator('#oconfirm')).toBeVisible();
+  await expect(page.locator('#oconfirm img')).toHaveCount(0);
+  await expect(page.locator('#oconfirm')).toContainText('<img src=x onerror=alert(1)>');
+});
+
+test('demo checkout never sends an order request to Supabase', async ({ page }) => {
+  const orderRequests = [];
+  page.on('request', request => {
+    if (request.url().includes('/functions/v1/create-order') && request.method() === 'POST') {
+      orderRequests.push(request.url());
+    }
+  });
+  await page.goto('/#order');
+  await page.locator('#olist button.add').first().click();
+  await page.locator('#oname').fill('Test Customer');
+  await page.locator('#ophone').fill('0241234567');
+  await page.locator('#oaddr').fill('House 12, Abelemkpe');
+  await page.locator('#place').click();
+  await expect(page.locator('#oconfirm')).toBeVisible();
+  expect(orderRequests).toHaveLength(0);
+});
