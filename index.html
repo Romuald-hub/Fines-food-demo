@@ -907,7 +907,7 @@ window.FINESFOOD_CONFIG = {
     var msg='';
     if(!ids.length)msg='Add at least one item to your order.';
     else if(!nm||!validPhone(ph))msg='Please enter your name and a valid phone number (7–15 digits).';
-    else if(mode==='delivery'&&!document.getElementById('deliveryZone').value)msg='Please select a delivery area.'; else if(mode==='delivery'&&ad.length<5)msg='Please enter a complete delivery address.';
+    else if(mode==='delivery'&&!DEMO_ZONES.some(function(z){return z.name===document.getElementById('deliveryZone').value;}))msg='Please select a valid delivery area from the list.'; else if(mode==='delivery'&&ad.length<5)msg='Please enter a complete delivery address.';
     if(msg){err.textContent=msg;err.style.display='block';return;}
     err.style.display='none';
     if(promoState!=='ready'){err.textContent='Please wait while we verify the current promotion and checkout total.';err.style.display='block';return;}
