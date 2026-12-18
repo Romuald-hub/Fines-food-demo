@@ -513,6 +513,46 @@ footer .fl{font-weight:700;font-size:1.2rem}
   .order{gap:40px}
 }
 
+
+
+/* Final cross-device layout and cart shortcut refinements. */
+#v-order .cart{scroll-margin-top:108px}
+.cartbtn{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.cartbtn:focus-visible,.nav-toggle:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e7a33c;outline-offset:3px}
+@media (min-width:761px) and (max-width:960px){
+  .wrap{max-width:900px;padding-left:24px;padding-right:24px}
+  #v-order .order{grid-template-columns:minmax(0,1fr);gap:18px}
+  #v-order .cart{position:relative;top:auto}
+  #v-order .menu-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+  .hero{min-height:370px}
+}
+@media (min-width:961px){
+  #v-order .order{grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:34px}
+  #v-order .cart{position:sticky;top:104px;align-self:start}
+  #v-order .menu-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}
+}
+@media (min-width:1200px){
+  .wrap{max-width:1240px}
+  #v-order .order{gap:42px}
+}
+@media (max-width:760px){
+  #v-order .cart{scroll-margin-top:94px;width:100%;min-width:0}
+  #v-order .order,#v-order .wrap{min-width:0}
+  #v-order .oi{min-width:0}
+  #v-order .oi>div:first-child{min-width:0;overflow-wrap:anywhere}
+  #v-order .cl{flex-wrap:wrap}
+  #v-order .cl .nm{min-width:110px}
+  #v-order .cart input,#v-order .cart select,#v-order .cart textarea{width:100%;max-width:100%;font-size:16px}
+  #v-order .cart .seg button{min-height:48px}
+  #v-order .cart #place{min-height:48px}
+  .cartbtn{min-width:44px;min-height:44px}
+}
+@media (max-width:380px){
+  header nav#mainNav a.link{font-size:.62rem;letter-spacing:-.02em}
+  #v-order .oi{align-items:flex-start}
+  #v-order .oi .add{flex-shrink:0}
+}
+
 </style>
 </head>
 <body>
@@ -529,7 +569,7 @@ footer .fl{font-weight:700;font-size:1.2rem}
       <a class="link" data-v="contact" href="#contact">Contact Us</a>
     </nav>
     <div class="ar">
-      <a class="cartbtn" href="#order" aria-label="View your order"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 7H6"/></svg><span class="count" id="count">0</span></a>
+      <a class="cartbtn" id="cartQuickLink" href="#order" aria-label="View your cart and order" aria-controls="cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h8.6a1 1 0 0 0 1-.8L20 7H6"/></svg><span class="count" id="count">0</span></a>
       <a class="btn solid top" href="#contact">Book a Table</a>
     </div>
   </div>
@@ -779,6 +819,26 @@ window.FINESFOOD_CONFIG = {
     });
   }
   show();
+
+  // The header cart shortcut takes customers straight to their basket,
+  // rather than only opening the top of the long ordering page.
+  var cartQuickLink=document.getElementById('cartQuickLink');
+  function openCartSection(){
+    function scrollToCart(){
+      var cartPanel=document.getElementById('cart');
+      if(cartPanel){cartPanel.scrollIntoView({behavior:'smooth',block:'start'});}
+    }
+    if(location.hash!=='#order'){
+      location.hash='order';
+      window.setTimeout(scrollToCart,120);
+    }else{
+      scrollToCart();
+    }
+  }
+  if(cartQuickLink)cartQuickLink.addEventListener('click',function(e){
+    e.preventDefault();
+    openCartSection();
+  });
 
 
   /* ---------- ordering ---------- */
