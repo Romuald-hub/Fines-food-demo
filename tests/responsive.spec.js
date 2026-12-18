@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 for (const width of [320,360,390,430,768,1024,1440]) {
- test(\`mobile and desktop layout at \${width}px\`, async ({page}) => {
+ test(`mobile and desktop layout at ${width}px`, async ({page}) => {
   await page.setViewportSize({width,height:900}); await page.goto('/');
   await expect(page.locator('header .logo')).toBeVisible();
   await expect(page.locator('header .cartbtn')).toBeVisible();
